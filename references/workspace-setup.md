@@ -1,64 +1,50 @@
 # Set up a research workspace
 
-## Establish the entry points
+## New system
 
-Identify the repository that owns research records, the location of generated evidence, and the manuscript repository if there is one. Reuse the project's established directories and naming. For a new workspace, start with the parts the team will use.
+Locate `scripts/init_workspace.py` relative to the loaded SKILL.md. Run it with the destination workspace as its first argument. For example, from the destination, with a standard Codex installation:
+
+```sh
+python3 ~/.codex/skills/research-documentation/scripts/init_workspace.py . tracker \
+  --title "Tracking study" --code-root src/tracker --paper-root paper
+```
+
+This creates the following working layout. The workspace itself can be outside Git.
 
 ```text
-workspace/
-  AGENTS.md
-  code/                          # Code repository
-    AGENTS.md
-    docs/                        # Implementation and operation
-    research/
-      README.md                  # Current stage, active plan, task links
-      catalog.json               # Stable IDs and relative locations, if useful
-      FORMAT.md                  # Record ownership and field conventions
-      WORKFLOW.md                # How to add, review, and update records
-      plans/                     # Active plan and acceptance checklist
-      methods/                   # Models and validated or candidate methods
-      experiments/               # Protocols and results by experiment
-      issues/                    # Reproduction, evidence, and closure criteria
-      decisions/                 # Durable decisions and their rationale
-      notes/                     # Intermediate work and diagnostic notes
-  outputs/research/              # Runs and analyses, outside source history
-  papers/
-    project/                     # Manuscript with its own entry page
+AGENTS.md                           workspace routing
+src/tracker/AGENTS.md               code and research routing
+src/tracker/report/tracker/
+  README.md                         generated entry: current stage, plan, issues and notes
+  catalog.json                      editable pointers, record IDs, paths and citation status
+  FORMAT.md  WORKFLOW.md            record ownership and day-to-day commands
+  records.py                        register, new-exp, new-run, new-analysis, select, list, show, index, check
+  plans/PLAN-001.md  plans/checklist.md
+  methods/  experiments/  issues/  decisions/  reviews/  notes/  templates/
+paper/
+  AGENTS.md  README.md  PAPER_BRIEF.md  OUTLINE.md  CHECKLIST.md
+  ISSUES.md  EXPERIMENTS.md  RELATED_WORK.md
+  sections/  figures/src/  figures/export/  tables/
+outputs/research/tracker/           created on the first RUN, excluded from Git
 ```
 
-A small team can begin with a Markdown index, one plan, and one checklist. Add the machine-readable catalog and dedicated record families when multiple experiments, analyses, or agents need reliable lookup. Where the README is generated, edit the catalog and canonical records, then regenerate the relevant entry pages. Keep any workspace-level shortcut a simple link to the canonical entry.
+All path options resolve from the workspace. In a single repository omit `--code-root` (default `.`). The research root defaults to `CODE/report/SLUG`, the paper to `papers/SLUG`. Use `--research-root`, `--paper-root`, `--output-root` or `--no-paper` to fit the project. The initializer appends routing to existing AGENTS.md files, preserves existing paper documents, and requires a new or empty canonical research directory.
 
-Put task routing in the applicable `AGENTS.md`. Replace the paths in this example with links that resolve from that file.
+### Make the handoff specific
 
-```markdown
-For research, implementation, or experiment work, read
-[the research entry](code/research/README.md) and follow its current plan,
-checklist, and relevant issues. Before changing research records, read the
-format and workflow linked there.
+1. Use the destination's brief, README or existing plan to write the actual question and next comparison in the active plan. Give the next milestone a criterion in the checklist. If the project is still undefined, record an open planning item to agree its question and scope.
+2. Set the stage in `catalog.json → current.stage`. Register existing evidence at its real location, and link any priority issues or intermediate notes from `current`. Use paths relative to the catalog directory. Reserve run scaffolding for actual planned work.
+3. In the paper README, link existing manuscript and bibliography files and record the project's actual build command, when available. In EXPERIMENTS.md, map only claims that already use identifiable evidence. Leave result rows empty until evidence is selected.
+4. From the research directory run `python3 records.py index` and `python3 records.py check`. From each relevant AGENTS.md follow the route to the active plan and checklist. If a claim already uses evidence, follow one real row to the metric or artifact; use `check --artifacts` where the native outputs are available.
 
-For manuscript work, start with
-[the manuscript guide](papers/project/AGENTS.md) and its README. Follow
-the evidence links for the claims or results touched by the task.
-```
+## Adopt existing records
 
-If the workspace root and code repository have different instructions, include a path to the code repository's `AGENTS.md` in the research route. Make the README list the current stage and the small set of next reads. Keep historical plans linked from the index with their status.
+Identify who owns the current stage, accepted tasks, experiment facts and paper claims. Read the active plan, one representative report and its actual output path. Reuse that catalog or index, its status vocabulary, and the project's existing commands. Link existing manuscript sources, figures and bibliography at their established paths.
 
-## Track the minimum information that needs a durable identifier
+If the project already has a canonical research directory, generate a reference scaffold in a temporary empty workspace with matching path options. Bring across the missing pieces. To adopt the bundled records.py, use its catalog structure and templates together, register existing documents at their current paths, and render its README in a free location or deliberately integrate existing entry text before making the switch. Reconcile the project's AGENTS.md routes against the real destination. Never replace a maintained catalog with an empty one.
 
-Use stable identifiers for work that an agent or author will need to revisit. The names below are adaptable examples.
+Older evidence may consist of logs, metrics or a report without a native manifest. Register it in the catalog as a document with a stable ID, kind `retrospective`, title and path to a **tracked evidence note or existing report**. Put original artifact locations, known provenance, validation scope and missing information there. Keep old data in place. Native RUN and ANL entries point to their respective manifests. Use those kinds for evidence that has the matching structure.
 
-| Record | Identifier | Information worth preserving |
-| --- | --- | --- |
-| Plan / method | `PLAN-001` / `METH-001` | Scope, hypotheses or assumptions, intended behavior, validation, and current or superseded status. |
-| Experiment / run / analysis | `EXP-001` / `RUN-…` / `ANL-…` | Protocol, actual execution, and result interpretation as separate records. |
-| Issue | `ISS-001` | Observed behavior, exact reproduction or evidence, impact, and closure criteria. Link the accepted evidence when closing it. |
-| Decision | `DEC-001` | Chosen policy, rationale, effects, and the record it supersedes when applicable. |
-| Note | `NOTE-…` | Intermediate reasoning, failed attempts, or observations with their evidence. Link the formal record if the finding is adopted. |
+For example, after writing the retrospective note in the research directory, run `python3 records.py register RETRO-001 retrospective notes/pilot.md "Original pilot"`. This registers the existing file and refreshes the entry page.
 
-Catalog entries can be as small as ID, type, title, and path, plus relationships or statuses the project actually queries. Use a consistent base for relative paths. In a multi-repo workspace, explicit prefixes such as `repo:` and `ws:` can distinguish research documents from local artifacts. A run's execution state belongs to its manifest. The checklist owns acceptance and completion.
-
-## Consolidate an existing archive
-
-Inventory existing entry pages, active plans, and experiment records before choosing the canonical paths. Keep durable links to existing artifacts. Where a record changes location, update its links and leave a pointer if others still use the original path. Mark older runs as retrospective with the provenance and validation actually recorded at the time. Use an issue or a superseding analysis when the interpretation changes.
-
-Verify that a new contributor can follow `AGENTS.md` to the active plan and that a known experiment ID resolves to its evidence. At milestones, update the affected checklist and linked records with the supporting result. As part of the project's normal versioning workflow, keep documentation changes together with the code or evidence references they describe.
+If the user explicitly requests a small manual system, keep a single Markdown index linking the current stage, plan, checklist and evidence IDs. Use the project's current tooling when adding records.

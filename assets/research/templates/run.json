@@ -1,0 +1,25 @@
+{
+  "id": null,
+  "experiment": null,
+  "dataset": null,
+  "created_at": null,
+  "execution_status": "planned",
+  "validation_status": "not_run",
+  "validation_scope": null,
+  "scientific_scope": null,
+  "started_at": null,
+  "finished_at": null,
+  "exit_code": null,
+  "argv": null,
+  "cwd": null,
+  "environment": {},
+  "source": {
+    "revision": null,
+    "dirty": null,
+    "changes_ref": null
+  },
+  "protocol": "inputs/protocol.json",
+  "resolved_config": null,
+  "console_log": null,
+  "artifacts": []
+}

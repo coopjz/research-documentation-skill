@@ -1,0 +1,19 @@
+{
+  "id": null,
+  "source_run": null,
+  "created_at": null,
+  "execution_status": "planned",
+  "validation_status": "not_run",
+  "validation_scope": null,
+  "scientific_scope": null,
+  "started_at": null,
+  "finished_at": null,
+  "exit_code": null,
+  "argv": null,
+  "cwd": null,
+  "source_revision": null,
+  "source_changes_ref": null,
+  "inputs": [],
+  "parameters": {},
+  "outputs": []
+}
