@@ -1,13 +1,13 @@
 ---
 name: research-documentation
-description: Set up, reproduce or maintain a SafeGVINS-style research documentation system in another project. Use for research handoffs, experiment/run/analysis records and manuscript claim-to-evidence tracking, including requests to 复刻研究记录系统 or 搭建实验与论文证据索引.
+description: Set up or maintain a research documentation system for a project across agent sessions. Use for research handoffs, experiment/run/analysis records and manuscript claim-to-evidence tracking, including requests to 复刻研究记录系统 or 搭建实验与论文证据索引.
 ---
 
 # Research documentation
 
 ## Set up or reproduce the system
 
-Work in the **requested destination**. Locate the workspace, the code repository, existing research records, manuscript and output storage. Read applicable AGENTS.md files and current entry pages. A request to reproduce the SafeGVINS system calls for a working catalog, record tools, agent handoff and manuscript evidence map. The destination supplies the research facts.
+Work in the **requested destination**. Locate the workspace, the code repository, existing research records, manuscript and output storage. Read applicable AGENTS.md files and current entry pages. For a new system, connect the catalog, record tools, agent handoff and manuscript evidence map to the destination project's plans and evidence.
 
 - **New record system.** Run the bundled `scripts/init_workspace.py` by its path inside this skill. Pass the destination and a short project slug. Python 3.8+ is sufficient. The script installs a self-contained record tool in the destination. See [workspace setup](references/workspace-setup.md) for the command, defaults and split-repository layout.
 - **Existing records.** Keep their canonical paths, IDs and tools. Follow the [adoption procedure](references/workspace-setup.md#adopt-existing-records) to fill the actual gaps. Use a Markdown-only index when the user requests a lightweight setup or the destination already maintains that convention and the request is routine maintenance.
