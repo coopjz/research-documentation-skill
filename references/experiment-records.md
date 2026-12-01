@@ -9,7 +9,7 @@ Start an experiment report with the question, expected discriminating result, co
 Give each distinct execution a run ID. A parameter, seed, dataset window, actual code change, or a retry belongs to a new run. Link paired runs and retries in the experiment report. Record the information required to reproduce and interpret the execution.
 
 ```text
-outputs/research/<experiment-id>/<run-id>/
+outputs/research/<project>/<experiment-id>/<run-id>/
   manifest.json
   inputs/            # Frozen protocol or link, resolved config, dataset references
   logs/              # Actual console output and applicable validation logs
@@ -19,6 +19,8 @@ outputs/research/<experiment-id>/<run-id>/
 ```
 
 The run manifest links the experiment and dataset and records the actual command arguments, working directory, code revision and relevant local changes, resolved parameters, inputs, start and end time, and exit status. Record environment details when they affect the result. A scaffold is planned until a run is executed. Use the project's existing artifact store and record tools. A command that creates the run directory and draft manifest is record preparation.
+
+In a workspace created by this skill, run `python3 records.py new-exp "Question"` from the research directory, then pass the returned EXP ID to `new-run EXP-ID baseline --dataset DATASET`. Use the returned RUN ID with `new-analysis RUN-ID baseline-metrics`. Each command prints the allocated ID and refreshes the index. The installed WORKFLOW.md describes how to fill, select and supersede an analysis.
 
 ## Analysis and interpretation
 

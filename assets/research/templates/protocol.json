@@ -1,0 +1,13 @@
+{
+  "experiment_id": null,
+  "registration": "draft",
+  "frozen_at": null,
+  "question": null,
+  "inputs": [],
+  "controls": [],
+  "parameters": {},
+  "evaluation_sets": [],
+  "acceptance_criteria": [],
+  "stop_criteria": [],
+  "changes_after_results_seen": []
+}
